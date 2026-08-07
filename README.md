@@ -1,4 +1,4 @@
-# Librería El Estante — Proyecto Final Programación Web 3
+# Librería El Estante — Proyecto Final
 
 Portal web que permite consultar el listado de libros y autores de una
 librería online, y enviar mensajes a través de un formulario de contacto.
