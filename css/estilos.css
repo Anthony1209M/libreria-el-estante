@@ -1,0 +1,281 @@
+
+:root {
+    --tinta: #16213D;
+    --tinta-suave: #1E2E52;
+    --oro: #C9A227;
+    --oro-suave: #E4C766;
+    --musgo: #2F4A3B;
+    --papel: #ffff;
+    --fondo: #f5f5f4;
+    --carbon: #23262B;
+    --gris-texto: #5B5A54;
+    --borde: #E3DCC9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Söhne', sans-serif;
+    color: var(--carbon);
+    background-color: var(--fondo);
+    background-image:
+        linear-gradient(180deg, rgba(22,33,61,0.02), transparent 200px);
+}
+
+h1, h2, h3, h4, .marca {
+    font-family: 'Fraunces', serif;
+    letter-spacing: -0.01em;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.navbar-tienda {
+    background-color: var(--tinta);
+    padding: 0.9rem 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-tienda .navbar-brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--papel);
+}
+
+.navbar-tienda .navbar-brand span { color: var(--oro-suave); }
+
+.navbar-tienda .nav-link {
+    color: rgba(251,247,238,0.8);
+    font-weight: 500;
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.9rem !important;
+    border-radius: 999px;
+    transition: all .2s ease;
+}
+
+.navbar-tienda .nav-link:hover,
+.navbar-tienda .nav-link.active {
+    color: var(--tinta);
+    background-color: var(--oro-suave);
+}
+
+/* ---------- Hero / Portada ---------- */
+.hero {
+    background: linear-gradient(160deg, var(--tinta) 0%, var(--tinta-suave) 60%, var(--musgo) 130%);
+    color: var(--papel);
+    padding: 5rem 0 6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.hero p.lead {
+    color: rgba(251,247,238,0.85);
+    max-width: 42rem;
+}
+
+.hero .btn-oro {
+    background-color: var(--oro);
+    border-color: var(--oro);
+    color: var(--tinta);
+    font-weight: 600;
+    padding: 0.65rem 1.6rem;
+    border-radius: 999px;
+}
+
+.hero .btn-oro:hover { background-color: var(--oro-suave); border-color: var(--oro-suave); color: var(--tinta); }
+
+.hero .btn-fantasma {
+    border: 1px solid rgba(251,247,238,0.5);
+    color: var(--papel);
+    padding: 0.65rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 500;
+}
+.hero .btn-fantasma:hover { background-color: rgba(251,247,238,0.1); color: var(--papel); }
+
+/* Elemento distintivo: estante de libros dibujado en CSS */
+.estante {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 150px;
+    margin-top: 2.5rem;
+}
+
+.lomo {
+    width: 22px;
+    border-radius: 3px 3px 0 0;
+    box-shadow: inset -3px 0 0 rgba(0,0,0,0.15), 0 6px 10px rgba(0,0,0,0.25);
+    transition: transform .25s ease;
+}
+.lomo:hover { transform: translateY(-10px); }
+
+.estante-base {
+    height: 10px;
+    background: var(--oro);
+    border-radius: 2px;
+    margin-top: -2px;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.3);
+}
+
+/* ---------- Tarjetas de estadística ---------- */
+.stat-card {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 1.6rem;
+    text-align: center;
+    height: 100%;
+}
+.stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--tinta);
+    display: block;
+}
+.stat-card .etiqueta {
+    color: var(--gris-texto);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+}
+
+/* ---------- Secciones generales ---------- */
+.seccion { padding: 3.5rem 0; }
+
+.titulo-seccion {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+.subtitulo-seccion {
+    color: var(--gris-texto);
+    margin-bottom: 2rem;
+}
+
+/* ---------- Tarjetas de libro ---------- */
+.tarjeta-libro {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.tarjeta-libro:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 24px rgba(22,33,61,0.12);
+}
+.portada-libro {
+    height: 10px;
+    background: linear-gradient(90deg, var(--oro), var(--musgo));
+}
+.tarjeta-libro .cuerpo { padding: 1.3rem; flex-grow: 1; display: flex; flex-direction: column; }
+.tarjeta-libro h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+}
+.tarjeta-libro .tipo {
+    display: inline-block;
+    background: rgba(47,74,59,0.1);
+    color: var(--musgo);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.6rem;
+    width: fit-content;
+}
+.tarjeta-libro .precio {
+    margin-top: auto;
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    color: var(--tinta);
+    font-weight: 600;
+}
+.tarjeta-libro .editorial {
+    font-size: 0.85rem;
+    color: var(--gris-texto);
+}
+
+/* ---------- Filtros ---------- */
+.barra-filtros {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2rem;
+}
+
+/* ---------- Autores ---------- */
+.tarjeta-autor {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 1.4rem;
+    height: 100%;
+}
+.avatar-autor {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--oro-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+.tarjeta-autor .id-autor {
+    font-size: 0.75rem;
+    color: var(--gris-texto);
+}
+
+/* ---------- Formulario de contacto ---------- */
+.tarjeta-formulario {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 2.2rem;
+}
+.form-control:focus {
+    border-color: var(--musgo);
+    box-shadow: 0 0 0 0.2rem rgba(47,74,59,0.15);
+}
+
+/* ---------- Footer ---------- */
+.footer-tienda {
+    background: var(--tinta);
+    color: rgba(251,247,238,0.75);
+}
+.footer-tienda h5 { color: var(--papel); }
+.footer-tienda a { color: rgba(251,247,238,0.7); }
+.footer-tienda a:hover { color: var(--oro-suave); }
+.footer-tienda hr { border-color: rgba(251,247,238,0.15); }
+
+/* ---------- Utilidades ---------- */
+.badge-total {
+    background: var(--musgo);
+    color: var(--papel);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 576px) {
+    .estante { display: none; }
+}
